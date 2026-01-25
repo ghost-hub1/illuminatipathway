@@ -530,9 +530,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
 
 <style type="text/css">
     /* ===== MAIN FORM CONTAINER FIXES ===== */
-    /* Center and balance the form container */
     .mc4wp-form-fields .join-box-container {
-        max-width: 800px !important; /* Increased for more fields */
+        max-width: 800px !important;
         width: 100% !important;
         margin: 0 auto !important;
         padding: 0 !important;
@@ -543,7 +542,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
-        background: rgba(122, 51, 51, 0.7) !important; /* Original light gray background */
+        background: rgba(122, 51, 51, 0.7) !important;
         border-radius: 10px !important;
         padding: 0 !important;
         margin: 0 auto !important;
@@ -576,7 +575,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     }
 
     .form-section-header h4 {
-        color: #41091c !important; /* Match page title color */
+        color: #41091c !important;
         font-size: 14px;
         font-weight: 600;
         margin: 0;
@@ -602,15 +601,14 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     }
 
     .name-fields-container .name-field {
-        flex: 1 1 calc(50% - 7.5px) !important; /* Each field takes 50% minus half the gap */
+        flex: 1 1 calc(50% - 7.5px) !important;
         margin-bottom: 0;
         min-width: 0;
-        width: auto !important; /* Changed from 100% to auto for proper flex behavior */
+        width: auto !important;
         box-sizing: border-box !important;
     }
 
     /* ===== ADDRESS FIELDS LAYOUT - FIXED ===== */
-    /* City & State side by side */
     .address-row-1 {
         display: flex;
         gap: 15px !important;
@@ -619,7 +617,6 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         box-sizing: border-box !important;
     }
     
-    /* Zip only - FIXED for desktop */
     .address-row-2 {
         display: flex;
         gap: 15px !important;
@@ -628,7 +625,6 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         box-sizing: border-box !important;
     }
     
-    /* Country field on its own row */
     .address-row-3 {
         margin-bottom: 15px;
         width: 100% !important;
@@ -637,20 +633,18 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
 
     .address-row-1 .address-field,
     .address-row-2 .address-field {
-        flex: 1 1 calc(50% - 7.5px) !important; /* Each field takes 50% minus half the gap */
+        flex: 1 1 calc(50% - 7.5px) !important;
         margin-bottom: 0;
         min-width: 0;
-        width: auto !important; /* Changed from 100% to auto */
+        width: auto !important;
         box-sizing: border-box !important;
     }
     
-    /* ZIP field - takes full width but limited to 50% for desktop */
     .address-row-2 .address-field {
         flex: 1 1 calc(50% - 7.5px) !important;
-        max-width: calc(50% - 7.5px) !important; /* Limit ZIP to 50% width */
+        max-width: calc(50% - 7.5px) !important;
     }
     
-    /* Country field - takes full width */
     .address-row-3 .address-field {
         flex: 1 1 100% !important;
         margin-bottom: 0;
@@ -665,10 +659,10 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         width: 100% !important;
         box-sizing: border-box !important;
         padding: 0 !important;
-        margin-right: 0 !important; /* Remove right margin */
+        margin-right: 0 !important;
+        position: relative;
     }
     
-    /* Ensure inputs inside flex containers stretch properly */
     .name-fields-container .name-field .mc-field-group,
     .address-row-1 .address-field .mc-field-group,
     .address-row-2 .address-field .mc-field-group,
@@ -698,7 +692,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         height: 45px !important;
         font-family: 'Raleway', sans-serif;
         transition: all 0.2s ease !important;
-        flex-grow: 1 !important; /* Make inputs fill available space */
+        flex-grow: 1 !important;
+        min-width: 0 !important; /* CRITICAL FIX: Prevents overflow */
     }
     
     /* File input specific styling */
@@ -709,9 +704,81 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         background: #f8f8f8 !important;
     }
     
+    /* ===== DATE OF BIRTH SPECIFIC FIXES ===== */
     /* Date input specific styling */
     .mc-field-group input[type="date"] {
         color: #333 !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        position: relative;
+    }
+    
+    /* Hide the browser's default placeholder/date format */
+    .mc-field-group input[type="date"]::-webkit-datetime-edit,
+    .mc-field-group input[type="date"]::-webkit-inner-spin-button,
+    .mc-field-group input[type="date"]::-webkit-clear-button {
+        display: none;
+        visibility: hidden;
+    }
+    
+    .mc-field-group input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+        visibility: hidden;
+    }
+    
+    /* Firefox hide default placeholder */
+    .mc-field-group input[type="date"]:invalid::-moz-placeholder {
+        color: transparent;
+    }
+    
+    /* IE/Edge hide default placeholder */
+    .mc-field-group input[type="date"]:invalid:-ms-input-placeholder {
+        color: transparent;
+    }
+    
+    /* Custom placeholder using pseudo-element - ALWAYS SHOW when empty */
+    .mc-field-group input[type="date"]:not(:focus):not(:valid)::before {
+        content: "Date of Birth (MM/DD/YYYY)" !important;
+        color: #777 !important;
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 1;
+        font-family: 'Raleway', sans-serif !important;
+        font-size: 14px !important;
+        background: #fff !important;
+        width: calc(100% - 60px) !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    
+    /* When date is selected/has value - show actual date */
+    .mc-field-group input[type="date"]:valid,
+    .mc-field-group input[type="date"]:focus {
+        color: #333 !important;
+    }
+    
+    /* Show date field text when there's a value */
+    .mc-field-group input[type="date"]:valid::-webkit-datetime-edit,
+    .mc-field-group input[type="date"]:valid::-webkit-datetime-edit-fields-wrapper,
+    .mc-field-group input[type="date"]:focus::-webkit-datetime-edit,
+    .mc-field-group input[type="date"]:focus::-webkit-datetime-edit-fields-wrapper {
+        display: block !important;
+        visibility: visible !important;
+        color: #333 !important;
+    }
+    
+    /* Calendar picker indicator */
+    .mc-field-group input[type="date"]::-webkit-calendar-picker-indicator {
+        position: relative;
+        z-index: 2;
+        opacity: 0.7;
+        cursor: pointer;
+        background-position: right 10px center !important;
+        padding-left: 20px !important;
     }
     
     /* Focus states */
@@ -722,7 +789,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     .mc-field-group input[type="file"]:focus,
     .mc-field-group select:focus {
         outline: none !important;
-        border-color: #991643 !important; /* Accent color */
+        border-color: #991643 !important;
         background: #fff !important;
         box-shadow: 0 0 0 2px rgba(153, 22, 67, 0.1) !important;
     }
@@ -733,7 +800,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         opacity: 1 !important;
     }
 
-    /* ===== COUNTRY DROPDOWN WITH CUSTOM ARROW ===== */
+    /* ===== COUNTRY DROPDOWN WITH CUSTOM ARROW - FIXED FOR OVERFLOW ===== */
     .country-select-wrapper {
         position: relative;
         width: 100% !important;
@@ -741,6 +808,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         flex-grow: 1 !important;
         display: flex !important;
         flex-direction: column !important;
+        min-width: 0 !important; /* CRITICAL: Prevents flex overflow */
     }
     
     .country-select-wrapper::after {
@@ -773,13 +841,31 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         cursor: pointer;
         transition: all 0.2s ease !important;
         flex-grow: 1 !important;
+        min-width: 0 !important; /* CRITICAL: Prevents select from forcing min-width */
+        overflow: hidden !important; /* CRITICAL: Prevents text overflow */
+        text-overflow: ellipsis !important; /* CRITICAL: Shows ... for long text */
+        white-space: nowrap !important; /* CRITICAL: Prevents wrapping */
     }
     
+    /* Fix for long country names in dropdown */
     #mc4wp_country option {
         background: #fff !important;
         color: #333 !important;
         padding: 10px !important;
         font-size: 14px !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+    
+    /* Ensure selected value doesn't overflow */
+    #mc4wp_country:focus,
+    #mc4wp_country:active,
+    #mc4wp_country option:checked {
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }
     
     #mc4wp_country:focus {
@@ -817,7 +903,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     }
     
     #formterms a {
-        color: #991643 !important; /* Accent color */
+        color: #991643 !important;
         text-decoration: none !important;
         transition: color 0.2s ease !important;
     }
@@ -835,7 +921,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         font-size: 15px !important;
         font-weight: 600 !important;
         box-sizing: border-box !important;
-        background: #991643 !important; /* Accent color */
+        background: #991643 !important;
         color: #fff !important;
         border: none !important;
         border-radius: 3px !important;
@@ -875,7 +961,7 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     }
     
     #join-box-lead-text {
-        color: #41091c !important; /* Match page title color */
+        color: #41091c !important;
         font-size: 20px !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
@@ -884,7 +970,6 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
     }
     
     #join-box-second-text {
-        /* color: #666 !important; */
         font-size: 14px !important;
         font-family: 'Raleway', sans-serif;
     }
@@ -936,10 +1021,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         .address-row-1,
         .address-row-2 {
             flex-direction: column !important;
-            /* gap: 10px !important; */
         }
         
-        /* Reset flex properties for mobile */
         .name-fields-container .name-field,
         .address-row-1 .address-field,
         .address-row-2 .address-field,
@@ -947,6 +1030,36 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
             flex: 1 1 100% !important;
             max-width: 100% !important;
             width: 100% !important;
+        }
+        
+        /* Mobile-specific adjustments for date input */
+        .mc-field-group input[type="date"] {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+        }
+        
+        /* Adjust pseudo-element position for mobile */
+        .mc-field-group input[type="date"]:not(:focus):not(:valid)::before {
+            left: 12px !important;
+            font-size: 13px !important;
+            width: calc(100% - 50px) !important;
+        }
+        
+        /* Mobile adjustments for country dropdown */
+        #mc4wp_country {
+            font-size: 14px !important;
+            padding: 11px 35px 11px 14px !important; /* Extra right padding for arrow */
+            max-width: 100% !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+        
+        .country-select-wrapper::after {
+            right: 12px !important;
         }
         
         .form-section-spacer {
@@ -965,7 +1078,6 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
             height: 44px !important;
         }
         
-        /* File inputs on mobile */
         .mc-field-group input[type="file"] {
             padding: 9px !important;
             height: auto !important;
@@ -1029,6 +1141,24 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
             height: 42px !important;
         }
         
+        /* Extra small screen adjustments for date input */
+        .mc-field-group input[type="date"]:not(:focus):not(:valid)::before {
+            font-size: 12px !important;
+            left: 10px !important;
+            width: calc(100% - 45px) !important;
+        }
+        
+        /* Extra small screen adjustments for country dropdown */
+        #mc4wp_country {
+            font-size: 13px !important;
+            padding: 10px 32px 10px 12px !important;
+        }
+        
+        .country-select-wrapper::after {
+            right: 10px !important;
+            font-size: 9px !important;
+        }
+        
         #mc4wp_submit {
             padding: 12px !important;
             font-size: 13px !important;
@@ -1045,6 +1175,24 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
         #join-box-second-text {
             font-size: 12px !important;
         }
+    }
+    
+    /* ===== CRITICAL OVERFLOW FIX FOR ALL INPUTS ===== */
+    /* This prevents any input from forcing a minimum width */
+    .mc-field-group input,
+    .mc-field-group select,
+    .mc-field-group textarea {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+    
+    /* Force containers to respect overflow */
+    .address-row-1,
+    .address-row-2,
+    .address-row-3,
+    .name-fields-container {
+        min-width: 0 !important;
+        overflow: hidden !important;
     }
 </style>
 
@@ -1108,10 +1256,13 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
                         </div>
 
                         <div class="mc-field-group" >
+                            <label for="mc4wp_dob" id="dob-label" style="color: white; font-size: 12px;">Date of Birth</label>
                             <input type="date"
                                    id="mc4wp_dob"
                                    name="DOB"
-                                   required style="margin-bottom: 25px;" />
+                                   placeholder="Date of Birth (MM/DD/YYYY)"
+                                   required 
+                                   style="margin-bottom: 25px !important;" />
                         </div>
 
                         <div class="mc-field-group">
@@ -1119,7 +1270,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
                                    id="mc4wp_phone"
                                    name="PHONE"
                                    placeholder="Enter your phone number"
-                                   required style="margin-bottom: 25px;"/>
+                                   required 
+                                   style="margin-bottom: 25px !important;"/>
                         </div>
 
                         <div class="mc-field-group">
@@ -1127,7 +1279,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
                                    id="mc4wp_email"
                                    name="EMAIL"
                                    placeholder="Enter your email address"
-                                   required style="margin-bottom: 25px;"/>
+                                   required 
+                                   style="margin-bottom: 25px !important;"/>
                         </div>
 
                         <div class="mc-field-group">
@@ -1135,7 +1288,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
                                    id="mc4wp_pob"
                                    name="POB"
                                    placeholder="Place of Birth (City, Country)"
-                                   required style="margin-bottom: 25px;" />
+                                   required 
+                                   style="margin-bottom: 25px !important;" />
                         </div>
 
                         <div class="form-section-spacer"></div>
@@ -1150,7 +1304,8 @@ if ( (mk_google_fonts.length > 0 || mk_typekit_id.length > 0) && navigator.userA
                                    id="mc4wp_street"
                                    name="STREET"
                                    placeholder="Street address"
-                                   required style="margin-bottom: 25px;"/>
+                                   required 
+                                   style="margin-bottom: 25px !important;"/>
                         </div>
 
                         <div class="address-row-1" >
